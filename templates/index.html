@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BancoBot — Assistente Virtual</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+ 
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <span class="logo-icon">⬡</span>
+    <span class="logo-text">BancoBot</span>
+  </div>
+ 
+  <nav class="sidebar-nav">
+    <button class="nav-btn active" onclick="showSection('chatbot')">
+      <span class="nav-icon">💬</span> Chatbot
+    </button>
+    <button class="nav-btn" onclick="showSection('clientes')">
+      <span class="nav-icon">👤</span> Clientes
+    </button>
+    <button class="nav-btn" onclick="showSection('cartoes')">
+      <span class="nav-icon">💳</span> Cartões
+    </button>
+    <button class="nav-btn" onclick="showSection('faturas')">
+      <span class="nav-icon">📄</span> Faturas
+    </button>
+  </nav>
+ 
+  <div class="sidebar-footer">
+    <div class="status-dot"></div>
+    <span>Sistema Online</span>
+  </div>
+</aside>
+ 
+<!-- ===== MAIN ===== -->
+<main class="main-content">
+ 
+  <!-- ===== CHATBOT ===== -->
+  <section id="section-chatbot" class="section active">
+    <div class="section-header">
+      <h1>Assistente Virtual <span class="tag">IA</span></h1>
+      <p>Powered by Naive Bayes · Processamento de Linguagem Natural</p>
+    </div>
+ 
+    <div class="chat-wrapper">
+      <div class="chat-box" id="chatBox">
+        <div class="msg bot">
+          <div class="msg-avatar">⬡</div>
+          <div class="msg-bubble">
+            👋 Olá! Sou o <strong>BancoBot</strong>. Pode me perguntar sobre <em>limite, fatura, bloqueio, parcelamento</em> e muito mais.
+          </div>
+        </div>
+      </div>
+ 
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Digite sua mensagem..." autocomplete="off" />
+        <button onclick="enviarMensagem()" id="sendBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </div>
+ 
+    <div class="quick-btns">
+      <span class="quick-label">Perguntas rápidas:</span>
+      <button onclick="quickSend('Qual é meu limite?')">Meu limite</button>
+      <button onclick="quickSend('Quero ver minha fatura')">Minha fatura</button>
+      <button onclick="quickSend('Quero bloquear meu cartão')">Bloquear cartão</button>
+      <button onclick="quickSend('Parcelar fatura')">Parcelamento</button>
+      <button onclick="quickSend('Segunda via do cartão')">Segunda via</button>
+    </div>
+  </section>
+ 
+  <!-- ===== CLIENTES ===== -->
+  <section id="section-clientes" class="section">
+    <div class="section-header">
+      <h1>Clientes</h1>
+      <p>Cadastro e gerenciamento de clientes</p>
+    </div>
+ 
+    <div class="card-grid">
+      <div class="card">
+        <h3>Novo Cliente</h3>
+        <div class="form-group">
+          <label>Nome completo</label>
+          <input type="text" id="clienteNome" placeholder="Ex: João Silva" />
+        </div>
+        <div class="form-group">
+          <label>CPF</label>
+          <input type="text" id="clienteCpf" placeholder="000.000.000-00" maxlength="14" />
+        </div>
+        <button class="btn-primary" onclick="cadastrarCliente()">Cadastrar Cliente</button>
+        <div id="clienteMsg" class="form-msg"></div>
+      </div>
+ 
+      <div class="card card-wide">
+        <div class="card-header-row">
+          <h3>Clientes Cadastrados</h3>
+          <button class="btn-ghost" onclick="carregarClientes()">↻ Atualizar</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>ID</th><th>Nome</th><th>CPF</th><th>Ação</th></tr>
+            </thead>
+            <tbody id="tabelaClientes">
+              <tr><td colspan="4" class="empty-row">Clique em Atualizar para carregar</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ===== CARTÕES ===== -->
+  <section id="section-cartoes" class="section">
+    <div class="section-header">
+      <h1>Cartões</h1>
+      <p>Cadastro de cartões vinculados aos clientes</p>
+    </div>
+ 
+    <div class="card-grid">
+      <div class="card">
+        <h3>Novo Cartão</h3>
+        <div class="form-group">
+          <label>ID do Cliente</label>
+          <input type="number" id="cartaoIdCliente" placeholder="Ex: 1" />
+        </div>
+        <div class="form-group">
+          <label>Número do Cartão</label>
+          <input type="text" id="cartaoNumero" placeholder="** ** ** 0000" maxlength="19" />
+        </div>
+        <div class="form-group">
+          <label>Limite (R$)</label>
+          <input type="number" id="cartaoLimite" placeholder="Ex: 5000" />
+        </div>
+        <button class="btn-primary" onclick="cadastrarCartao()">Cadastrar Cartão</button>
+        <div id="cartaoMsg" class="form-msg"></div>
+      </div>
+ 
+      <div class="card card-wide">
+        <div class="card-header-row">
+          <h3>Cartões Cadastrados</h3>
+          <button class="btn-ghost" onclick="carregarCartoes()">↻ Atualizar</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>ID</th><th>Cliente</th><th>Número</th><th>Limite</th></tr>
+            </thead>
+            <tbody id="tabelaCartoes">
+              <tr><td colspan="4" class="empty-row">Clique em Atualizar para carregar</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ===== FATURAS ===== -->
+  <section id="section-faturas" class="section">
+    <div class="section-header">
+      <h1>Faturas</h1>
+      <p>Controle de faturas dos cartões</p>
+    </div>
+ 
+    <div class="card-grid">
+      <div class="card">
+        <h3>Nova Fatura</h3>
+        <div class="form-group">
+          <label>ID do Cartão</label>
+          <input type="number" id="faturaIdCartao" placeholder="Ex: 1" />
+        </div>
+        <div class="form-group">
+          <label>Valor (R$)</label>
+          <input type="number" id="faturaValor" placeholder="Ex: 350.00" step="0.01" />
+        </div>
+        <div class="form-group">
+          <label>Vencimento</label>
+          <input type="date" id="faturaVencimento" />
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="faturaStatus">
+            <option value="aberta">Aberta</option>
+            <option value="paga">Paga</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="cadastrarFatura()">Cadastrar Fatura</button>
+        <div id="faturaMsg" class="form-msg"></div>
+      </div>
+ 
+      <div class="card card-wide">
+        <div class="card-header-row">
+          <h3>Faturas Cadastradas</h3>
+          <button class="btn-ghost" onclick="carregarFaturas()">↻ Atualizar</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>ID</th><th>Cartão</th><th>Valor</th><th>Vencimento</th><th>Status</th></tr>
+            </thead>
+            <tbody id="tabelaFaturas">
+              <tr><td colspan="5" class="empty-row">Clique em Atualizar para carregar</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+</main>
+ 
+<script src="/static/js/main.js"></script>
+</body>
+</html>

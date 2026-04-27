@@ -1,0 +1,51 @@
+frase,categoria
+qual é o meu limite,limite
+quero saber meu limite,limite
+me diz meu limite disponível,limite
+quanto tenho de limite,limite
+limite do cartão,limite
+aumentar limite,limite
+qual o valor da minha fatura,fatura
+quero ver minha fatura,fatura
+fatura do mês,fatura
+quanto devo na fatura,fatura
+minha fatura está alta,fatura
+ver fatura atual,fatura
+quero bloquear meu cartão,bloqueio
+bloquear cartão,bloqueio
+meu cartão foi roubado,bloqueio
+perdi meu cartão,bloqueio
+cartão bloqueado,bloqueio
+bloqueia meu cartão,bloqueio
+desbloquear cartão,desbloqueio
+quero desbloquear,desbloqueio
+como desbloquear meu cartão,desbloqueio
+meu cartão está bloqueado,desbloqueio
+desbloqueia meu cartão,desbloqueio
+quero parcelar,parcelamento
+parcelar compra,parcelamento
+como faço parcelamento,parcelamento
+parcelar fatura,parcelamento
+quero parcelar em vezes,parcelamento
+quando vence meu cartão,vencimento
+data de vencimento,vencimento
+quando vence a fatura,vencimento
+qual o vencimento,vencimento
+data de vencimento do cartão,vencimento
+cancelar cartão,cancelamento
+quero cancelar,cancelamento
+não quero mais o cartão,cancelamento
+como cancelo meu cartão,cancelamento
+encerrar cartão,cancelamento
+oi,cumprimento
+olá,cumprimento
+bom dia,cumprimento
+boa tarde,cumprimento
+boa noite,cumprimento
+tudo bem,cumprimento
+oi tudo bem,cumprimento
+segunda via do cartão,segunda_via_cartao
+quero segunda via,segunda_via_cartao
+meu cartão veio com defeito,segunda_via_cartao
+pedir segunda via,segunda_via_cartao
+cartão danificado,segunda_via_cartao
