@@ -9,6 +9,12 @@ function showSection(name) {
   document.querySelectorAll('.nav-btn').forEach(b => {
     if (b.getAttribute('onclick').includes(name)) b.classList.add('active');
   });
+
+  // Carrega a tabela automaticamente ao entrar na seção
+  if (name === 'listar')   carregarProdutos();
+  if (name === 'buscar')   limparBusca();
+  if (name === 'atualizar') carregarSelectAtualizar();
+  if (name === 'excluir')  carregarSelectExcluir();
 }
 
 // ===========================
@@ -72,7 +78,7 @@ async function enviarMensagem() {
 
     if (data.encerrar) {
       chatInput.disabled = true;
-      document.getElementById('sendBtn').disabled = false;
+      document.getElementById('sendBtn').disabled = true;
       chatInput.placeholder = 'Conversa encerrada.';
     }
   } catch (err) {
@@ -91,31 +97,39 @@ chatInput.addEventListener('keydown', e => {
 });
 
 // ===========================
-// CLIENTES
+// CADASTRAR PRODUTO
 // ===========================
-async function cadastrarCliente() {
-  const nome = document.getElementById('clienteNome').value.trim();
-  const cpf  = document.getElementById('clienteCpf').value.trim();
-  const msg  = document.getElementById('clienteMsg');
+async function cadastrarProduto() {
+  const nome      = document.getElementById('produtoNome').value.trim();
+  const categoria = document.getElementById('produtoCategoria').value;
+  const preco     = document.getElementById('produtoPreco').value;
+  const estoque   = document.getElementById('produtoEstoque').value;
+  const msg       = document.getElementById('cadastroMsg');
 
-  if (!nome || !cpf) {
+  if (!nome || !categoria || !preco || !estoque) {
     showMsg(msg, 'Preencha todos os campos.', 'error');
     return;
   }
 
   try {
-    const res = await fetch('/clientes', {
+    const res = await fetch('/produtos', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ nome, cpf })
+      body: JSON.stringify({
+        nome,
+        categoria,
+        preco: parseFloat(preco),
+        estoque: parseInt(estoque)
+      })
     });
     const data = await res.json();
 
     if (res.ok) {
       showMsg(msg, '✅ ' + data.mensagem, 'success');
-      document.getElementById('clienteNome').value = '';
-      document.getElementById('clienteCpf').value = '';
-      carregarClientes();
+      document.getElementById('produtoNome').value     = '';
+      document.getElementById('produtoCategoria').value = '';
+      document.getElementById('produtoPreco').value    = '';
+      document.getElementById('produtoEstoque').value  = '';
     } else {
       showMsg(msg, '❌ ' + data.erro, 'error');
     }
@@ -124,67 +138,164 @@ async function cadastrarCliente() {
   }
 }
 
-async function carregarClientes() {
-  const tbody = document.getElementById('tabelaClientes');
-  tbody.innerHTML = '<tr><td colspan="4" class="empty-row">Carregando...</td></tr>';
+// ===========================
+// LISTAR PRODUTOS
+// ===========================
+async function carregarProdutos() {
+  const tbody = document.getElementById('tabelaProdutos');
+  tbody.innerHTML = '<tr><td colspan="6" class="empty-row">Carregando...</td></tr>';
 
   try {
-    const res = await fetch('/clientes');
+    const res  = await fetch('/produtos');
     const data = await res.json();
 
     if (!data.length) {
-      tbody.innerHTML = '<tr><td colspan="4" class="empty-row">Nenhum cliente cadastrado.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" class="empty-row">Nenhum produto cadastrado.</td></tr>';
       return;
     }
 
-    tbody.innerHTML = data.map(c => `
+    tbody.innerHTML = data.map(p => `
       <tr>
-        <td>${c.id}</td>
-        <td>${c.nome}</td>
-        <td>${c.cpf}</td>
-        <td><button class="btn-delete" onclick="excluirCliente(${c.id})">Excluir</button></td>
+        <td>${p.id}</td>
+        <td>${p.nome}</td>
+        <td>${p.categoria}</td>
+        <td>R$ ${parseFloat(p.preco).toFixed(2)}</td>
+        <td>${p.estoque}</td>
+        <td>
+         
+        </td>
       </tr>
     `).join('');
   } catch {
-    tbody.innerHTML = '<tr><td colspan="4" class="empty-row">Erro ao carregar.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" class="empty-row">Erro ao carregar.</td></tr>';
   }
 }
 
-async function excluirCliente(id) {
-  if (!confirm('Excluir cliente #' + id + '?')) return;
-
-  await fetch('/clientes/' + id, { method: 'DELETE' });
-  carregarClientes();
+// ===========================
+// BUSCAR PRODUTO
+// ===========================
+function limparBusca() {
+  document.getElementById('buscaNome').value = '';
+  document.getElementById('tabelaBusca').innerHTML =
+    '<tr><td colspan="5" class="empty-row">Digite um nome para buscar.</td></tr>';
 }
 
-// ===========================
-// CARTÕES
-// ===========================
-async function cadastrarCartao() {
-  const id_cliente   = document.getElementById('cartaoIdCliente').value;
-  const numero_cartao = document.getElementById('cartaoNumero').value.trim();
-  const limite       = document.getElementById('cartaoLimite').value;
-  const msg          = document.getElementById('cartaoMsg');
+async function buscarProduto() {
+  const termo = document.getElementById('buscaNome').value.trim();
+  const tbody = document.getElementById('tabelaBusca');
 
-  if (!id_cliente || !numero_cartao || !limite) {
+  if (!termo) {
+    tbody.innerHTML = '<tr><td colspan="5" class="empty-row">Digite um nome para buscar.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = '<tr><td colspan="5" class="empty-row">Buscando...</td></tr>';
+
+  try {
+    const res  = await fetch('/produtos/buscar?nome=' + encodeURIComponent(termo));
+    const data = await res.json();
+
+    if (!data.length) {
+      tbody.innerHTML = '<tr><td colspan="5" class="empty-row">Nenhum produto encontrado.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = data.map(p => `
+      <tr>
+        <td>${p.id}</td>
+        <td>${p.nome}</td>
+        <td>${p.categoria}</td>
+        <td>R$ ${parseFloat(p.preco).toFixed(2)}</td>
+        <td>${p.estoque}</td>
+      </tr>
+    `).join('');
+  } catch {
+    tbody.innerHTML = '<tr><td colspan="5" class="empty-row">Erro ao buscar.</td></tr>';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const buscaInput = document.getElementById('buscaNome');
+  if (buscaInput) {
+    buscaInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') buscarProduto();
+    });
+  }
+});
+
+// ===========================
+// ATUALIZAR PRODUTO
+// ===========================
+async function carregarSelectAtualizar() {
+  const select = document.getElementById('atualizarSelect');
+  select.innerHTML = '<option value="">Carregando...</option>';
+
+  try {
+    const res  = await fetch('/produtos');
+    const data = await res.json();
+
+    if (!data.length) {
+      select.innerHTML = '<option value="">Nenhum produto cadastrado</option>';
+      return;
+    }
+
+    select.innerHTML = '<option value="">Selecione um produto...</option>' +
+      data.map(p => `<option value="${p.id}">${p.id} — ${p.nome}</option>`).join('');
+  } catch {
+    select.innerHTML = '<option value="">Erro ao carregar</option>';
+  }
+}
+
+async function preencherFormAtualizar() {
+  const id = document.getElementById('atualizarSelect').value;
+  if (!id) return;
+
+  try {
+    const res  = await fetch('/produtos/' + id);
+    const p    = await res.json();
+
+    document.getElementById('atualizarNome').value      = p.nome;
+    document.getElementById('atualizarCategoria').value = p.categoria;
+    document.getElementById('atualizarPreco').value     = p.preco;
+    document.getElementById('atualizarEstoque').value   = p.estoque;
+  } catch {
+    showMsg(document.getElementById('atualizarMsg'), '❌ Erro ao carregar produto.', 'error');
+  }
+}
+
+async function atualizarProduto() {
+  const id        = document.getElementById('atualizarSelect').value;
+  const nome      = document.getElementById('atualizarNome').value.trim();
+  const categoria = document.getElementById('atualizarCategoria').value;
+  const preco     = document.getElementById('atualizarPreco').value;
+  const estoque   = document.getElementById('atualizarEstoque').value;
+  const msg       = document.getElementById('atualizarMsg');
+
+  if (!id) {
+    showMsg(msg, 'Selecione um produto.', 'error');
+    return;
+  }
+  if (!nome || !categoria || !preco || !estoque) {
     showMsg(msg, 'Preencha todos os campos.', 'error');
     return;
   }
 
   try {
-    const res = await fetch('/cartoes', {
-      method: 'POST',
+    const res = await fetch('/produtos/' + id, {
+      method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id_cliente, numero_cartao, limite: parseFloat(limite) })
+      body: JSON.stringify({
+        nome,
+        categoria,
+        preco: parseFloat(preco),
+        estoque: parseInt(estoque)
+      })
     });
     const data = await res.json();
 
     if (res.ok) {
       showMsg(msg, '✅ ' + data.mensagem, 'success');
-      document.getElementById('cartaoIdCliente').value = '';
-      document.getElementById('cartaoNumero').value = '';
-      document.getElementById('cartaoLimite').value = '';
-      carregarCartoes();
+      carregarSelectAtualizar();
     } else {
       showMsg(msg, '❌ ' + data.erro, 'error');
     }
@@ -193,93 +304,58 @@ async function cadastrarCartao() {
   }
 }
 
-async function carregarCartoes() {
-  const tbody = document.getElementById('tabelaCartoes');
-  tbody.innerHTML = '<tr><td colspan="4" class="empty-row">Carregando...</td></tr>';
+// ===========================
+// EXCLUIR PRODUTO
+// ===========================
+async function carregarSelectExcluir() {
+  const select = document.getElementById('excluirSelect');
+  select.innerHTML = '<option value="">Carregando...</option>';
 
   try {
-    const res = await fetch('/cartoes');
+    const res  = await fetch('/produtos');
     const data = await res.json();
 
     if (!data.length) {
-      tbody.innerHTML = '<tr><td colspan="4" class="empty-row">Nenhum cartão cadastrado.</td></tr>';
+      select.innerHTML = '<option value="">Nenhum produto cadastrado</option>';
       return;
     }
 
-    tbody.innerHTML = data.map(c => `
-      <tr>
-        <td>${c.id}</td>
-        <td>${c.nome_cliente || '—'}</td>
-        <td>${c.numero_cartao}</td>
-        <td>R$ ${parseFloat(c.limite).toFixed(2)}</td>
-      </tr>
-    `).join('');
+    select.innerHTML = '<option value="">Selecione um produto...</option>' +
+      data.map(p => `<option value="${p.id}">${p.id} — ${p.nome}</option>`).join('');
   } catch {
-    tbody.innerHTML = '<tr><td colspan="4" class="empty-row">Erro ao carregar.</td></tr>';
+    select.innerHTML = '<option value="">Erro ao carregar</option>';
   }
 }
 
-// ===========================
-// FATURAS
-// ===========================
-async function cadastrarFatura() {
-  const id_cartao   = document.getElementById('faturaIdCartao').value;
-  const valor       = document.getElementById('faturaValor').value;
-  const vencimento  = document.getElementById('faturaVencimento').value;
-  const status      = document.getElementById('faturaStatus').value;
-  const msg         = document.getElementById('faturaMsg');
+async function excluirProduto() {
+  const id  = document.getElementById('excluirSelect').value;
+  const msg = document.getElementById('excluirMsg');
 
-  if (!id_cartao || !valor || !vencimento) {
-    showMsg(msg, 'Preencha todos os campos.', 'error');
+  if (!id) {
+    showMsg(msg, 'Selecione um produto.', 'error');
     return;
   }
 
-  try {
-    const res = await fetch('/faturas', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id_cartao, valor: parseFloat(valor), vencimento, status })
-    });
-    const data = await res.json();
+  const nome = document.getElementById('excluirSelect').selectedOptions[0].text;
+  if (!confirm(`Excluir "${nome}"?`)) return;
 
-    if (res.ok) {
-      showMsg(msg, '✅ ' + data.mensagem, 'success');
-      document.getElementById('faturaIdCartao').value = '';
-      document.getElementById('faturaValor').value = '';
-      document.getElementById('faturaVencimento').value = '';
-      carregarFaturas();
-    } else {
-      showMsg(msg, '❌ ' + data.erro, 'error');
-    }
-  } catch {
-    showMsg(msg, '❌ Erro ao conectar.', 'error');
-  }
+  await _deletarProduto(id, msg);
+  carregarSelectExcluir();
 }
 
-async function carregarFaturas() {
-  const tbody = document.getElementById('tabelaFaturas');
-  tbody.innerHTML = '<tr><td colspan="5" class="empty-row">Carregando...</td></tr>';
+async function excluirProdutoRapido(id, nome) {
+  if (!confirm(`Excluir "${nome}"?`)) return;
+  await _deletarProduto(id, null);
+  carregarProdutos();
+}
 
+async function _deletarProduto(id, msgEl) {
   try {
-    const res = await fetch('/faturas');
+    const res  = await fetch('/produtos/' + id, { method: 'DELETE' });
     const data = await res.json();
-
-    if (!data.length) {
-      tbody.innerHTML = '<tr><td colspan="5" class="empty-row">Nenhuma fatura cadastrada.</td></tr>';
-      return;
-    }
-
-    tbody.innerHTML = data.map(f => `
-      <tr>
-        <td>${f.id}</td>
-        <td>#${f.id_cartao}</td>
-        <td>R$ ${parseFloat(f.valor).toFixed(2)}</td>
-        <td>${f.vencimento}</td>
-        <td><span class="badge ${f.status === 'paga' ? 'badge-paid' : 'badge-open'}">${f.status}</span></td>
-      </tr>
-    `).join('');
+    if (msgEl) showMsg(msgEl, '✅ ' + data.mensagem, 'success');
   } catch {
-    tbody.innerHTML = '<tr><td colspan="5" class="empty-row">Erro ao carregar.</td></tr>';
+    if (msgEl) showMsg(msgEl, '❌ Erro ao excluir.', 'error');
   }
 }
 
@@ -289,5 +365,5 @@ async function carregarFaturas() {
 function showMsg(el, texto, tipo) {
   el.textContent = texto;
   el.className = 'form-msg ' + tipo;
-  setTimeout(() => { el.className = 'form-msg'; }, 4000);
+  setTimeout(() => { el.className = 'form-msg'; el.textContent = ''; }, 4000);
 }

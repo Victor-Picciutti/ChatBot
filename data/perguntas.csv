@@ -1,42 +1,52 @@
 frase,categoria
-qual é o meu limite,limite
-quero saber meu limite,limite
-me diz meu limite disponível,limite
-quanto tenho de limite,limite
-limite do cartão,limite
-aumentar limite,limite
-qual o valor da minha fatura,fatura
-quero ver minha fatura,fatura
-fatura do mês,fatura
-quanto devo na fatura,fatura
-minha fatura está alta,fatura
-ver fatura atual,fatura
-quero bloquear meu cartão,bloqueio
-bloquear cartão,bloqueio
-meu cartão foi roubado,bloqueio
-perdi meu cartão,bloqueio
-cartão bloqueado,bloqueio
-bloqueia meu cartão,bloqueio
-desbloquear cartão,desbloqueio
-quero desbloquear,desbloqueio
-como desbloquear meu cartão,desbloqueio
-meu cartão está bloqueado,desbloqueio
-desbloqueia meu cartão,desbloqueio
-quero parcelar,parcelamento
-parcelar compra,parcelamento
-como faço parcelamento,parcelamento
-parcelar fatura,parcelamento
-quero parcelar em vezes,parcelamento
-quando vence meu cartão,vencimento
-data de vencimento,vencimento
-quando vence a fatura,vencimento
-qual o vencimento,vencimento
-data de vencimento do cartão,vencimento
-cancelar cartão,cancelamento
-quero cancelar,cancelamento
-não quero mais o cartão,cancelamento
-como cancelo meu cartão,cancelamento
-encerrar cartão,cancelamento
+quero comprar lápis,escolar
+tem caderno universitário,escolar
+preciso de mochila escolar,escolar
+vocês vendem canetinha,escolar
+material escolar completo,escolar
+quero régua e borracha,escolar
+tem agenda para escritório,escritorio
+preciso de grampeador,escritorio
+vocês vendem calculadora,escritorio
+quero comprar papel sulfite,escritorio
+tem pasta organizadora,escritorio
+preciso de clips e post-it,escritorio
+vocês vendem mouse,informatica
+tem teclado para computador,informatica
+preciso de pen drive,informatica
+quero cabo USB,informatica
+tem headset gamer,informatica
+preciso de adaptador HDMI,informatica
+vocês vendem tinta guache,arte_desenho
+tem lápis de cor,arte_desenho
+preciso de pincel para pintura,arte_desenho
+quero folha para desenho,arte_desenho
+tem marcador permanente,arte_desenho
+preciso de caneta para desenho,arte_desenho
+vocês fazem impressão,impressao
+quero imprimir um documento,impressao
+faz xerox colorida,impressao
+preciso encadernar um trabalho,impressao
+faz impressão em preto e branco,impressao
+quero plastificar um documento,impressao
+tem caixa organizadora,organizacao
+preciso de organizador de mesa,organizacao
+vocês vendem etiquetas,organizacao
+quero pasta catálogo,organizacao
+tem organizador de gaveta,organizacao
+preciso de arquivo organizador,organizacao
+vocês vendem chaveiro,acessorios
+tem estojo escolar,acessorios
+preciso de garrafa térmica,acessorios
+quero comprar marcador de página,acessorios
+tem suporte para celular,acessorios
+preciso de bolsa para notebook,acessorios
+vocês vendem caderno brochura,cadernos_blocos
+tem bloco de notas,cadernos_blocos
+preciso de caderno espiral,cadernos_blocos
+quero comprar planner,cadernos_blocos
+tem fichário,cadernos_blocos
+preciso de bloco adesivo,cadernos_blocos
 oi,cumprimento
 olá,cumprimento
 bom dia,cumprimento
@@ -44,8 +54,3 @@ boa tarde,cumprimento
 boa noite,cumprimento
 tudo bem,cumprimento
 oi tudo bem,cumprimento
-segunda via do cartão,segunda_via_cartao
-quero segunda via,segunda_via_cartao
-meu cartão veio com defeito,segunda_via_cartao
-pedir segunda via,segunda_via_cartao
-cartão danificado,segunda_via_cartao

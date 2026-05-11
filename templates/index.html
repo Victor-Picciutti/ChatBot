@@ -3,222 +3,236 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>BancoBot — Assistente Virtual</title>
+  <title>Papelaria — Sistema de Produtos</title>
   <link rel="stylesheet" href="/static/css/style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 </head>
 <body>
- 
+
 <!-- ===== SIDEBAR ===== -->
 <aside class="sidebar">
   <div class="sidebar-logo">
-    <span class="logo-icon">⬡</span>
-    <span class="logo-text">BancoBot</span>
+    <span class="logo-icon">✒</span>
+    <div>
+      <div class="logo-text">Papelaria</div>
+      <div class="logo-sub">Gestão de Produtos</div>
+    </div>
   </div>
- 
+
   <nav class="sidebar-nav">
-    <button class="nav-btn active" onclick="showSection('chatbot')">
-      <span class="nav-icon">💬</span> Chatbot
+    <button class="nav-btn" onclick="showSection('cadastrar')">
+      <span class="nav-icon">＋</span> Cadastrar
     </button>
-    <button class="nav-btn" onclick="showSection('clientes')">
-      <span class="nav-icon">👤</span> Clientes
+    <button class="nav-btn" onclick="showSection('listar')">
+      <span class="nav-icon">☰</span> Listar
     </button>
-    <button class="nav-btn" onclick="showSection('cartoes')">
-      <span class="nav-icon">💳</span> Cartões
+    <button class="nav-btn" onclick="showSection('buscar')">
+      <span class="nav-icon">◎</span> Buscar
     </button>
-    <button class="nav-btn" onclick="showSection('faturas')">
-      <span class="nav-icon">📄</span> Faturas
+    <button class="nav-btn" onclick="showSection('atualizar')">
+      <span class="nav-icon">✎</span> Atualizar
+    </button>
+    <button class="nav-btn" onclick="showSection('excluir')">
+      <span class="nav-icon">✕</span> Excluir
     </button>
   </nav>
- 
+
   <div class="sidebar-footer">
     <div class="status-dot"></div>
     <span>Sistema Online</span>
   </div>
 </aside>
- 
+
 <!-- ===== MAIN ===== -->
 <main class="main-content">
- 
-  <!-- ===== CHATBOT ===== -->
-  <section id="section-chatbot" class="section active">
+
+  <!-- ===== CADASTRAR ===== -->
+  <section id="section-cadastrar" class="section">
     <div class="section-header">
-      <h1>Assistente Virtual <span class="tag">IA</span></h1>
-      <p>Powered by Naive Bayes · Processamento de Linguagem Natural</p>
+      <h1>Cadastrar Produto</h1>
+      <p>Adicione um novo produto ao estoque</p>
     </div>
- 
-    <div class="chat-wrapper">
-      <div class="chat-box" id="chatBox">
-        <div class="msg bot">
-          <div class="msg-avatar">⬡</div>
-          <div class="msg-bubble">
-            👋 Olá! Sou o <strong>BancoBot</strong>. Pode me perguntar sobre <em>limite, fatura, bloqueio, parcelamento</em> e muito mais.
-          </div>
-        </div>
-      </div>
- 
-      <div class="chat-input-area">
-        <input type="text" id="chatInput" placeholder="Digite sua mensagem..." autocomplete="off" />
-        <button onclick="enviarMensagem()" id="sendBtn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <line x1="22" y1="2" x2="11" y2="13"></line>
-            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-          </svg>
-        </button>
-      </div>
-    </div>
- 
-    <div class="quick-btns">
-      <span class="quick-label">Perguntas rápidas:</span>
-      <button onclick="quickSend('Qual é meu limite?')">Meu limite</button>
-      <button onclick="quickSend('Quero ver minha fatura')">Minha fatura</button>
-      <button onclick="quickSend('Quero bloquear meu cartão')">Bloquear cartão</button>
-      <button onclick="quickSend('Parcelar fatura')">Parcelamento</button>
-      <button onclick="quickSend('Segunda via do cartão')">Segunda via</button>
-    </div>
-  </section>
- 
-  <!-- ===== CLIENTES ===== -->
-  <section id="section-clientes" class="section">
-    <div class="section-header">
-      <h1>Clientes</h1>
-      <p>Cadastro e gerenciamento de clientes</p>
-    </div>
- 
-    <div class="card-grid">
+
+    <div class="card-grid single">
       <div class="card">
-        <h3>Novo Cliente</h3>
+        <h3>Novo Produto</h3>
         <div class="form-group">
-          <label>Nome completo</label>
-          <input type="text" id="clienteNome" placeholder="Ex: João Silva" />
-        </div>
-        <div class="form-group">
-          <label>CPF</label>
-          <input type="text" id="clienteCpf" placeholder="000.000.000-00" maxlength="14" />
-        </div>
-        <button class="btn-primary" onclick="cadastrarCliente()">Cadastrar Cliente</button>
-        <div id="clienteMsg" class="form-msg"></div>
-      </div>
- 
-      <div class="card card-wide">
-        <div class="card-header-row">
-          <h3>Clientes Cadastrados</h3>
-          <button class="btn-ghost" onclick="carregarClientes()">↻ Atualizar</button>
-        </div>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr><th>ID</th><th>Nome</th><th>CPF</th><th>Ação</th></tr>
-            </thead>
-            <tbody id="tabelaClientes">
-              <tr><td colspan="4" class="empty-row">Clique em Atualizar para carregar</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
- 
-  <!-- ===== CARTÕES ===== -->
-  <section id="section-cartoes" class="section">
-    <div class="section-header">
-      <h1>Cartões</h1>
-      <p>Cadastro de cartões vinculados aos clientes</p>
-    </div>
- 
-    <div class="card-grid">
-      <div class="card">
-        <h3>Novo Cartão</h3>
-        <div class="form-group">
-          <label>ID do Cliente</label>
-          <input type="number" id="cartaoIdCliente" placeholder="Ex: 1" />
+          <label>Nome do Produto</label>
+          <input type="text" id="produtoNome" placeholder="Ex: Caneta Azul BIC" />
         </div>
         <div class="form-group">
-          <label>Número do Cartão</label>
-          <input type="text" id="cartaoNumero" placeholder="** ** ** 0000" maxlength="19" />
-        </div>
-        <div class="form-group">
-          <label>Limite (R$)</label>
-          <input type="number" id="cartaoLimite" placeholder="Ex: 5000" />
-        </div>
-        <button class="btn-primary" onclick="cadastrarCartao()">Cadastrar Cartão</button>
-        <div id="cartaoMsg" class="form-msg"></div>
-      </div>
- 
-      <div class="card card-wide">
-        <div class="card-header-row">
-          <h3>Cartões Cadastrados</h3>
-          <button class="btn-ghost" onclick="carregarCartoes()">↻ Atualizar</button>
-        </div>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr><th>ID</th><th>Cliente</th><th>Número</th><th>Limite</th></tr>
-            </thead>
-            <tbody id="tabelaCartoes">
-              <tr><td colspan="4" class="empty-row">Clique em Atualizar para carregar</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
- 
-  <!-- ===== FATURAS ===== -->
-  <section id="section-faturas" class="section">
-    <div class="section-header">
-      <h1>Faturas</h1>
-      <p>Controle de faturas dos cartões</p>
-    </div>
- 
-    <div class="card-grid">
-      <div class="card">
-        <h3>Nova Fatura</h3>
-        <div class="form-group">
-          <label>ID do Cartão</label>
-          <input type="number" id="faturaIdCartao" placeholder="Ex: 1" />
-        </div>
-        <div class="form-group">
-          <label>Valor (R$)</label>
-          <input type="number" id="faturaValor" placeholder="Ex: 350.00" step="0.01" />
-        </div>
-        <div class="form-group">
-          <label>Vencimento</label>
-          <input type="date" id="faturaVencimento" />
-        </div>
-        <div class="form-group">
-          <label>Status</label>
-          <select id="faturaStatus">
-            <option value="aberta">Aberta</option>
-            <option value="paga">Paga</option>
+          <label>Categoria</label>
+          <select id="produtoCategoria">
+            <option value="">Selecione uma categoria...</option>
+            <option>Escolar</option>
+            <option>Escritório</option>
+            <option>Informática</option>
+            <option>Arte e desenho</option>
+            <option>Impressão</option>
+            <option>Organização</option>
+            <option>Acessórios</option>
+            <option>Cadernos e blocos</option>
           </select>
         </div>
-        <button class="btn-primary" onclick="cadastrarFatura()">Cadastrar Fatura</button>
-        <div id="faturaMsg" class="form-msg"></div>
-      </div>
- 
-      <div class="card card-wide">
-        <div class="card-header-row">
-          <h3>Faturas Cadastradas</h3>
-          <button class="btn-ghost" onclick="carregarFaturas()">↻ Atualizar</button>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preço (R$)</label>
+            <input type="number" id="produtoPreco" placeholder="0.00" step="0.01" min="0" />
+          </div>
+          <div class="form-group">
+            <label>Estoque</label>
+            <input type="number" id="produtoEstoque" placeholder="0" min="0" />
+          </div>
         </div>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr><th>ID</th><th>Cartão</th><th>Valor</th><th>Vencimento</th><th>Status</th></tr>
-            </thead>
-            <tbody id="tabelaFaturas">
-              <tr><td colspan="5" class="empty-row">Clique em Atualizar para carregar</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <button class="btn-primary" onclick="cadastrarProduto()">Cadastrar Produto</button>
+        <div id="cadastroMsg" class="form-msg"></div>
       </div>
     </div>
   </section>
- 
+
+  <!-- ===== LISTAR ===== -->
+  <section id="section-listar" class="section">
+    <div class="section-header">
+      <h1>Produtos</h1>
+      <p>Todos os produtos cadastrados no sistema</p>
+    </div>
+
+    <div class="card card-full">
+      <div class="card-header-row">
+        <h3>Lista de Produtos</h3>
+        <button class="btn-ghost" onclick="carregarProdutos()">↻ Atualizar</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nome</th>
+              <th>Categoria</th>
+              <th>Preço</th>
+              <th>Estoque</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaProdutos">
+            <tr><td colspan="6" class="empty-row">Carregando produtos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BUSCAR ===== -->
+  <section id="section-buscar" class="section">
+    <div class="section-header">
+      <h1>Buscar Produto</h1>
+      <p>Encontre produtos pelo nome</p>
+    </div>
+
+    <div class="card card-full">
+      <div class="search-bar">
+        <input type="text" id="buscaNome" placeholder="Digite o nome do produto..." />
+        <button class="btn-primary slim" onclick="buscarProduto()">Buscar</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>ID</th><th>Nome</th><th>Categoria</th><th>Preço</th><th>Estoque</th></tr>
+          </thead>
+          <tbody id="tabelaBusca">
+            <tr><td colspan="5" class="empty-row">Digite um nome para buscar.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ATUALIZAR ===== -->
+  <section id="section-atualizar" class="section">
+    <div class="section-header">
+      <h1>Atualizar Produto</h1>
+      <p>Edite as informações de um produto existente</p>
+    </div>
+
+    <div class="card-grid single">
+      <div class="card">
+        <h3>Selecione o Produto</h3>
+        <div class="form-group">
+          <label>Produto</label>
+          <select id="atualizarSelect" onchange="preencherFormAtualizar()">
+            <option value="">Selecione um produto...</option>
+          </select>
+        </div>
+
+        <div id="formAtualizar" style="display:none;">
+          <div class="divider"></div>
+          <div class="form-group">
+            <label>Nome</label>
+            <input type="text" id="atualizarNome" />
+          </div>
+          <div class="form-group">
+            <label>Categoria</label>
+            <select id="atualizarCategoria">
+              <option>Escolar</option>
+              <option>Escritório</option>
+              <option>Informática</option>
+              <option>Arte e desenho</option>
+              <option>Impressão</option>
+              <option>Organização</option>
+              <option>Acessórios</option>
+              <option>Cadernos e blocos</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Preço (R$)</label>
+              <input type="number" id="atualizarPreco" step="0.01" min="0" />
+            </div>
+            <div class="form-group">
+              <label>Estoque</label>
+              <input type="number" id="atualizarEstoque" min="0" />
+            </div>
+          </div>
+          <button class="btn-primary" onclick="atualizarProduto()">Salvar Alterações</button>
+        </div>
+        <div id="atualizarMsg" class="form-msg"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXCLUIR ===== -->
+  <section id="section-excluir" class="section">
+    <div class="section-header">
+      <h1>Excluir Produto</h1>
+      <p>Remova um produto do sistema permanentemente</p>
+    </div>
+
+    <div class="card-grid single">
+      <div class="card">
+        <h3>Selecione o Produto</h3>
+        <div class="form-group">
+          <label>Produto</label>
+          <select id="excluirSelect">
+            <option value="">Selecione um produto...</option>
+          </select>
+        </div>
+        <button class="btn-danger" onclick="excluirProduto()">Excluir Produto</button>
+        <div id="excluirMsg" class="form-msg"></div>
+      </div>
+    </div>
+  </section>
+
 </main>
- 
+
 <script src="/static/js/main.js"></script>
+<script>
+  // Mostra/oculta o form de atualizar quando um produto é selecionado
+  const origPreencher = preencherFormAtualizar;
+  async function preencherFormAtualizar() {
+    const id = document.getElementById('atualizarSelect').value;
+    document.getElementById('formAtualizar').style.display = id ? 'block' : 'none';
+    if (id) await origPreencher();
+  }
+</script>
 </body>
 </html>
